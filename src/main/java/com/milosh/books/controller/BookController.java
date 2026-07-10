@@ -2,6 +2,7 @@ package com.milosh.books.controller;
 
 import com.milosh.books.dto.BookDTO;
 import com.milosh.books.service.BookService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -36,14 +37,14 @@ public class BookController {
 
     // Adding new book
     @PostMapping
-    public ResponseEntity<BookDTO> addBook(@RequestBody BookDTO newBook) {
+    public ResponseEntity<BookDTO> addBook(@Valid @RequestBody BookDTO newBook) {
         BookDTO saved = bookService.addNewBook(newBook);
         return ResponseEntity.status(HttpStatus.CREATED).body(saved);
     }
 
     // Changing book information
     @PutMapping("/{id}")
-    public ResponseEntity<BookDTO> updateBook(@PathVariable Long id, @RequestBody BookDTO updatedBook) {
+    public ResponseEntity<BookDTO> updateBook(@PathVariable Long id, @Valid @RequestBody BookDTO updatedBook) {
         return ResponseEntity.ok(bookService.updateBook(id, updatedBook));
     }
 
